@@ -49,6 +49,45 @@
     </p>
 
     <h2>Your solution for exercise</h2>
+    <input id = "txtFirstname" type="text" placeholder="Enter first name">
+    <input id = "txtLastname" type="text" placeholder="Enter last name">
+
+    <input id = "btAdd" type="button" value="Add" onclick="add();">
+    <input id = "btReset" type="button" value="Reset" onclick="clearInputs();">
+  
+    <table>
+        <thead>
+            <tr>
+                <td>
+                    First name
+                </td>
+                <td>
+                    Last name
+                </td>
+            </tr>
+        </thead>
+        <body>
+            <tr>
+                <td>
+                </td>
+                <td>
+                </td> 
+            </tr>
+        </body>
+    </table>
+    
+    <script>
+        function add(){
+            firsname = document.getElementById('txtFirstname').value;
+            lastname = document.getElementById('txtLastname').value;
+        }
+
+        function clearInputs(){
+            document.getElementById('txtFirstname').value="";
+            document.getElementById('txtLastname').value="";    
+        }
+
+    </script>
 
 </body>
 
