@@ -54,6 +54,7 @@
 
     <input id = "btAdd" type="button" value="Add" onclick="add();">
     <input id = "btReset" type="button" value="Reset" onclick="clearInputs();">
+    <input id="btClear" type="button" value="Reset Table" onclick="clearTable();">
   
     <table>
         <thead>
@@ -66,28 +67,42 @@
                 </td>
             </tr>
         </thead>
-        <body>
-            <tr>
-                <td>
-                </td>
-                <td>
-                </td> 
-            </tr>
-        </body>
+        <tbody id="tbody">
+        </tbody>
     </table>
     
-    <script>
-        function add(){
-            firsname = document.getElementById('txtFirstname').value;
-            lastname = document.getElementById('txtLastname').value;
-        }
+   <script>
+    function add() {
+        //ดึงข้อมูล
+        const firstname = document.getElementById('txtFirstname').value.trim();
+        const lastname  = document.getElementById('txtLastname').value.trim();
 
-        function clearInputs(){
-            document.getElementById('txtFirstname').value="";
-            document.getElementById('txtLastname').value="";    
-        }
+        //หาตาราง
+        const tbody = document.getElementById('tbody'); 
+        const row = tbody.insertRow(); 
 
-    </script>
+        //เพิ่มคอลัมน์
+        const cell1 = row.insertCell(0);
+        const cell2 = row.insertCell(1);
+        cell1.textContent = firstname;
+        cell2.textContent = lastname;
+
+        //clear
+        clearInputs();
+    }
+
+    function clearInputs() {
+        document.getElementById('txtFirstname').value = "";
+        document.getElementById('txtLastname').value = "";
+    }
+
+    //ล้างตารางทั้งหมด
+    function clearTable() {
+        const tbody = document.getElementById('tbody');
+        tbody.innerHTML = "";
+    }
+</script>
+
 
 </body>
 

@@ -47,6 +47,60 @@
 
     <h3>Your solution for assignment</h3>
 
+<style>
+  .done { color:#999; text-decoration: line-through; }
+  button { cursor:pointer; }
+  input[type="text"] { padding:4px 6px; }
+</style>
+
+<div class="row">
+  <input id="newTask" type="text" placeholder="Enter new task">
+  <button id="addBtn" type="button">Add</button>
+  <button id="clearBtn" type="button">Clear all todos</button>
+</div>
+<ul id="todos"></ul>
+
+<script>
+  // เพิ่มงานใหม่
+  document.getElementById('addBtn').onclick = addTask;
+  document.getElementById('newTask').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') addTask();
+  });
+  document.getElementById('clearBtn').onclick = () => {
+    document.getElementById('todos').innerHTML = '';
+  };
+
+  let uid = 1; 
+  function addTask() {
+    const input = document.getElementById('newTask');
+    const text = input.value.trim();
+    if (!text) return;
+
+    const id = 't' + uid++;
+    const li = document.createElement('li');
+
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.id = id;
+    cb.onchange = () => toggleDone(cb);
+
+    const label = document.createElement('label');
+    label.htmlFor = id;
+    label.textContent = text;
+
+    li.append(cb, label);
+    document.getElementById('todos').appendChild(li);
+
+    input.value = '';
+    input.focus();
+  }
+
+  // รูปแบบchack
+  function toggleDone(checkbox) {
+    const label = checkbox.nextElementSibling;
+    label.classList.toggle('done', checkbox.checked);
+  }
+</script>
 </body>
 
 </html>
